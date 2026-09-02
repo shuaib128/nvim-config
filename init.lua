@@ -825,6 +825,7 @@ require('lazy').setup({
         --
         -- See :h blink-cmp-config-keymap for defining your own keymap
         preset = 'default',
+        ["<CR>"] = { "accept", "fallback" },
 
         -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
         --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -1022,26 +1023,157 @@ require('lazy').setup({
   -- In normal mode type `<space>sh` then write `lazy.nvim-plugin`
   -- you can continue same window with `<space>sr` which resumes last telescope search
 }, { ---@diagnostic disable-line: missing-fields
-  ui = {
-    -- If you are using a Nerd Font: set icons to an empty table which will use the
-    -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
-    icons = vim.g.have_nerd_font and {} or {
-      cmd = '⌘',
-      config = '🛠',
-      event = '📅',
-      ft = '📂',
-      init = '⚙',
-      keys = '🗝',
-      plugin = '🔌',
-      runtime = '💻',
-      require = '🌙',
-      source = '📄',
-      start = '🚀',
-      task = '📌',
-      lazy = '💤 ',
+    ui = {
+      -- If you are using a Nerd Font: set icons to an empty table which will use the
+      -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
+      icons = vim.g.have_nerd_font and {} or {
+        cmd = '⌘',
+        config = '🛠',
+        event = '📅',
+        ft = '📂',
+        init = '⚙',
+        keys = '🗝',
+        plugin = '🔌',
+        runtime = '💻',
+        require = '🌙',
+        source = '📄',
+        start = '🚀',
+        task = '📌',
+        lazy = '💤 ',
+      },
     },
-  },
-})
+    -- =========================
+    -- Harpoon
+    -- =========================
+    {
+      'ThePrimeagen/harpoon',
+      branch = 'harpoon2',
+      dependencies = { 'nvim-lua/plenary.nvim' },
+
+      config = function()
+        local harpoon = require 'harpoon'
+        harpoon:setup()
+
+        -- Add current file
+        vim.keymap.set('n', '<leader>a', function()
+          harpoon:list():add()
+        end, { desc = 'Harpoon add file' })
+
+        -- Open Harpoon menu
+        vim.keymap.set('n', '<C-e>', function()
+          harpoon.ui:toggle_quick_menu(harpoon:list())
+        end, { desc = 'Harpoon menu' })
+
+        -- Jump directly to files
+        vim.keymap.set('n', '<leader>1', function()
+          harpoon:list():select(1)
+        end)
+
+        vim.keymap.set('n', '<leader>2', function()
+          harpoon:list():select(2)
+        end)
+
+        vim.keymap.set('n', '<leader>3', function()
+          harpoon:list():select(3)
+        end)
+
+        vim.keymap.set('n', '<leader>4', function()
+          harpoon:list():select(4)
+        end)
+      end,
+    },
+
+    -- =========================
+    -- Trouble
+    -- =========================
+    {
+      'folke/trouble.nvim',
+      cmd = 'Trouble',
+
+      dependencies = {
+        'nvim-tree/nvim-web-devicons',
+      },
+
+      opts = {},
+
+      keys = {
+        {
+          '<leader>xx',
+          '<cmd>Trouble diagnostics toggle<cr>',
+          desc = 'All diagnostics',
+        },
+
+        {
+          '<leader>xX',
+          '<cmd>Trouble diagnostics toggle filter.buf=0<cr>',
+          desc = 'Buffer diagnostics',
+        },
+
+        {
+          '<leader>cs',
+          '<cmd>Trouble symbols toggle focus=false<cr>',
+          desc = 'Symbols',
+        },
+
+        {
+          '<leader>xq',
+          '<cmd>Trouble qflist toggle<cr>',
+          desc = 'Quickfix',
+        },
+      },
+    },
+
+    -- =========================
+    -- LazyGit
+    -- =========================
+    {
+      'kdheepak/lazygit.nvim',
+
+      cmd = {
+        'LazyGit',
+        'LazyGitConfig',
+        'LazyGitCurrentFile',
+        'LazyGitFilter',
+      },
+
+      dependencies = {
+        'nvim-lua/plenary.nvim',
+      },
+
+      keys = {
+        {
+          '<leader>gg',
+          '<cmd>LazyGit<cr>',
+          desc = 'Open LazyGit',
+        },
+      },
+    },
+
+    -- =========================
+    -- Indent Guides
+    -- =========================
+    {
+      'lukas-reineke/indent-blankline.nvim',
+      main = 'ibl',
+
+      opts = {
+        indent = {
+          char = '│',
+        },
+
+        scope = {
+          enabled = true,
+        },
+      },
+    },
+
+    -- =========================
+    -- Rainbow Delimiters
+    -- =========================
+    {
+      'HiPhish/rainbow-delimiters.nvim',
+    },
+  })
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
