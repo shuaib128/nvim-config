@@ -825,7 +825,7 @@ require('lazy').setup({
         --
         -- See :h blink-cmp-config-keymap for defining your own keymap
         preset = 'default',
-        ["<CR>"] = { "accept", "fallback" },
+        ['<CR>'] = { 'accept', 'fallback' },
 
         -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
         --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
@@ -1035,31 +1035,33 @@ require('lazy').setup({
       harpoon:setup()
 
       -- Add current file
-      vim.keymap.set('n', '<leader>a', function()
-        harpoon:list():add()
-      end, { desc = 'Harpoon add file' })
+      vim.keymap.set('n', '<leader>a', function() harpoon:list():add() end, { desc = 'Harpoon add file' })
 
       -- Open Harpoon menu
-      vim.keymap.set('n', '<C-e>', function()
-        harpoon.ui:toggle_quick_menu(harpoon:list())
-      end, { desc = 'Harpoon menu' })
+      vim.keymap.set('n', '<C-e>', function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = 'Harpoon menu' })
 
       -- Jump directly to files
-      vim.keymap.set('n', '<leader>1', function()
-        harpoon:list():select(1)
-      end)
+      vim.keymap.set('n', '<leader>1', function() harpoon:list():select(1) end)
 
-      vim.keymap.set('n', '<leader>2', function()
-        harpoon:list():select(2)
-      end)
+      vim.keymap.set('n', '<leader>2', function() harpoon:list():select(2) end)
 
-      vim.keymap.set('n', '<leader>3', function()
-        harpoon:list():select(3)
-      end)
+      vim.keymap.set('n', '<leader>3', function() harpoon:list():select(3) end)
 
-      vim.keymap.set('n', '<leader>4', function()
-        harpoon:list():select(4)
-      end)
+      vim.keymap.set('n', '<leader>4', function() harpoon:list():select(4) end)
+    end,
+  },
+
+  -- =========================
+  -- Multicursor
+  -- =========================
+  {
+    'jake-stewart/multicursor.nvim',
+    branch = '1.0',
+    config = function()
+      local mc = require 'multicursor-nvim'
+      mc.setup()
+
+      vim.keymap.set({ 'n', 'v' }, '<C-d>', function() mc.matchAddCursor(1) end)
     end,
   },
 
@@ -1153,28 +1155,27 @@ require('lazy').setup({
   {
     'HiPhish/rainbow-delimiters.nvim',
   },
-
 }, { ---@diagnostic disable-line: missing-fields
-    ui = {
-      -- If you are using a Nerd Font: set icons to an empty table which will use the
-      -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
-      icons = vim.g.have_nerd_font and {} or {
-        cmd = '⌘',
-        config = '🛠',
-        event = '📅',
-        ft = '📂',
-        init = '⚙',
-        keys = '🗝',
-        plugin = '🔌',
-        runtime = '💻',
-        require = '🌙',
-        source = '📄',
-        start = '🚀',
-        task = '📌',
-        lazy = '💤 ',
-      },
+  ui = {
+    -- If you are using a Nerd Font: set icons to an empty table which will use the
+    -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
+    icons = vim.g.have_nerd_font and {} or {
+      cmd = '⌘',
+      config = '🛠',
+      event = '📅',
+      ft = '📂',
+      init = '⚙',
+      keys = '🗝',
+      plugin = '🔌',
+      runtime = '💻',
+      require = '🌙',
+      source = '📄',
+      start = '🚀',
+      task = '📌',
+      lazy = '💤 ',
     },
-  })
+  },
+})
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
