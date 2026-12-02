@@ -638,7 +638,15 @@ require('lazy').setup({
       --  See `:help lsp-config` for information about keys and how to configure
       ---@type table<string, vim.lsp.Config>
       local servers = {
-        clangd = {},
+        clangd = {
+          cmd = {
+            'clangd',
+            '--background-index',
+            '--completion-style=detailed',
+            '--header-insertion=never',
+            '--query-driver=/Volumes/Storage/Development/PlatformIO/packages/**/xtensa*g++,/Volumes/Storage/Development/PlatformIO/packages/**/xtensa*gcc',
+          },
+        },
         gopls = {},
 
         ts_ls = {},
