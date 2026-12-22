@@ -271,7 +271,69 @@ require('lazy').setup({
     dependencies = {
       'nvim-tree/nvim-web-devicons',
     },
-    config = function() require('nvim-tree').setup() end,
+    config = function()
+      require('nvim-tree').setup {
+        view = {
+          width = 32,
+          side = 'left',
+          number = true,
+          relativenumber = true,
+          signcolumn = 'no',
+        },
+
+        renderer = {
+          root_folder_label = ':~',
+          highlight_git = 'name',
+
+          indent_markers = {
+            enable = false,
+          },
+
+          icons = {
+            git_placement = 'before',
+
+            show = {
+              file = true,
+              folder = true,
+              folder_arrow = true,
+              git = true,
+            },
+
+            glyphs = {
+              folder = {
+                arrow_closed = '',
+                arrow_open = '',
+                default = '',
+                open = '',
+                empty = '',
+                empty_open = '',
+              },
+
+              git = {
+                unstaged = '✗',
+                staged = '✓',
+                unmerged = '',
+                renamed = '➜',
+                untracked = '★',
+                deleted = '−',
+                ignored = '◌',
+              },
+            },
+          },
+        },
+
+        git = {
+          enable = true,
+          ignore = false,
+        },
+
+        filters = {
+          dotfiles = false,
+        },
+      }
+
+      vim.keymap.set('n', '<leader>e', '<cmd>NvimTreeToggle<CR>', { desc = 'Toggle file explorer' })
+    end,
   },
 
   {
